@@ -10,6 +10,8 @@ merged/open counts and a "Focus" summary of PR kinds such as
 "⚡ perf ×7 · 🐛 fix ×1", classified from PR titles by CATEGORIES)
 followed by one collapsible <details> list per repository with every PR.
 PRs listed in TITLE_OVERRIDES are shown bold there as highlights.
+PRs opened by someone else that USER co-authored (listed in CO_AUTHORED)
+are merged into the same table and marked with 🤝.
 Closed-unmerged PRs are omitted.
 
 Only the GitHub REST API and the Python standard library are used, so the
@@ -40,6 +42,13 @@ TITLE_OVERRIDES = {
         "batch-shape promotion"
     ),
 }
+
+# PRs authored by someone else that include USER's work (e.g. credited via a
+# "Co-authored-by:" trailer). The author search cannot find these, so they
+# are listed by hand as "owner/repo#number"; state and title are fetched.
+CO_AUTHORED = [
+    "lightgbm-org/LightGBM#7555",
+]
 
 
 def api_get(path, params=None):
@@ -73,12 +82,32 @@ def fetch_prs():
         page += 1
 
 
+def fetch_co_authored():
+    """CO_AUTHORED PRs in the same shape as search results."""
+    items = []
+    for ref in CO_AUTHORED:
+        full, number = ref.split("#")
+        pr = api_get(f"/repos/{full}/pulls/{number}")
+        items.append(
+            {
+                "repository_url": f"{API}/repos/{full}",
+                "number": pr["number"],
+                "title": pr["title"],
+                "html_url": pr["html_url"],
+                "state": pr["state"],
+                "pull_request": {"merged_at": pr["merged_at"]},
+                "co_author_of": pr["user"]["login"],
+            }
+        )
+    return items
+
+
 # Focus categories, matched in order against the lowercased PR title.
 # A conventional-commit prefix ("perf(util): ...") wins over keywords.
 CATEGORIES = [
     ("⚡ perf", ("perf", "speed up", "faster", "avoid", "skip", "drop ",
                  "unnecessary", "allocation", "linear time", "copies",
-                 "copying", "vmap")),
+                 "copying", "vmap", "encode", "memory")),
     ("🐛 fix", ("fix", "bug", "biased", "don't", "incorrect", "keep ")),
     ("✨ feature", ("feat", "add", "support", "introduce", "implement")),
     ("📝 docs", ("doc", "readme", "typo")),
@@ -125,7 +154,7 @@ def format_stars(count):
 
 def build_contributions():
     repos = {}
-    for pr in fetch_prs():
+    for pr in fetch_prs() + fetch_co_authored():
         full = re.sub(r".*/repos/", "", pr["repository_url"])
         owner = full.split("/")[0]
         if owner.lower() == USER.lower():
@@ -139,6 +168,7 @@ def build_contributions():
                 "title": pr["title"],
                 "url": pr["html_url"],
                 "merged": merged,
+                "co_author_of": pr.get("co_author_of"),
             }
         )
 
@@ -156,13 +186,17 @@ def build_contributions():
         prs_url = f"https://github.com/{full}/pulls?q=" + urllib.parse.quote(
             f"is:pr author:{USER}"
         )
-        n_merged = sum(p["merged"] for p in prs)
-        n_open = len(prs) - n_merged
+        own = [p for p in prs if not p["co_author_of"]]
+        n_merged = sum(p["merged"] for p in own)
+        n_open = len(own) - n_merged
+        n_co = len(prs) - len(own)
         counts = []
         if n_merged:
             counts.append(f"✅ {n_merged} merged")
         if n_open:
             counts.append(f"🔄 {n_open} open")
+        if n_co:
+            counts.append(f"🤝 {n_co} co-authored")
 
         avatar = (
             f'<img src="https://github.com/{owner}.png?size=40" '
@@ -180,13 +214,16 @@ def build_contributions():
             override = TITLE_OVERRIDES.get(f"{full}#{p['number']}")
             title = f"**{override}**" if override else p["title"]
             icon = "✅" if p["merged"] else "🔄"
-            entries.append(f"- {icon} [#{p['number']}]({p['url']}) {title}")
+            entry = f"- {icon} [#{p['number']}]({p['url']}) {title}"
+            if p["co_author_of"]:
+                entry += f" <sub>🤝 co-authored with [@{p['co_author_of']}](https://github.com/{p['co_author_of']})</sub>"
+            entries.append(entry)
         details.append(
             f"<details>\n<summary><b>{name}</b> — {len(prs)} PR{'s' if len(prs) > 1 else ''}</summary>"
             f"\n\n" + "\n".join(entries) + "\n\n</details>"
         )
 
-    legend = "<sub>✅ merged · 🔄 under review</sub>"
+    legend = "<sub>✅ merged · 🔄 under review · 🤝 co-authored</sub>"
     blocks = ["\n".join(rows), legend, "\n\n".join(details)]
     return "\n\n".join(blocks)
 
