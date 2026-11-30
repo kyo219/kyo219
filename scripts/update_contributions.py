@@ -5,11 +5,12 @@ and rewrites the marker-delimited block in README.md:
 
   <!-- OSS-CONTRIB:START --> ... <!-- OSS-CONTRIB:END -->
 
-Each repository is rendered as a shields.io badge followed by a one-line
-entry per PR. The badge label includes the repo's star count
-("LightGBM (⭐ 17.2k)"), the message shows PR counts ("2 merged · 1 open"),
-and the color is green once at least one PR is merged, blue while only
-open PRs exist. Closed-unmerged PRs are omitted.
+The block is a summary table (one row per repository: star count,
+merged/open counts and a "Focus" summary of PR kinds such as
+"⚡ perf ×7 · 🐛 fix ×1", classified from PR titles by CATEGORIES)
+followed by one collapsible <details> list per repository with every PR.
+PRs listed in TITLE_OVERRIDES are shown bold there as highlights.
+Closed-unmerged PRs are omitted.
 
 Only the GitHub REST API and the Python standard library are used, so the
 script runs as-is inside GitHub Actions with the default GITHUB_TOKEN.
@@ -24,10 +25,6 @@ import urllib.request
 USER = "kyo219"
 README = os.path.join(os.path.dirname(__file__), "..", "README.md")
 API = "https://api.github.com"
-BADGE_STYLE = "for-the-badge"
-# simple-icons slug per repo name; neither LightGBM nor numpyro has one yet
-LOGO_OVERRIDES = {}
-DEFAULT_LOGO = "github"
 # Hand-written PR titles keyed by "owner/repo#number". The block is
 # regenerated from GitHub PR titles, so rewritten titles must live here
 # to survive. They replace the fetched title and render in bold.
@@ -76,9 +73,41 @@ def fetch_prs():
         page += 1
 
 
-def badge_label(text):
-    """Escape a shields.io static-badge label."""
-    return urllib.parse.quote(text.replace("-", "--").replace("_", "__"))
+# Focus categories, matched in order against the lowercased PR title.
+# A conventional-commit prefix ("perf(util): ...") wins over keywords.
+CATEGORIES = [
+    ("⚡ perf", ("perf", "speed up", "faster", "avoid", "skip", "drop ",
+                 "unnecessary", "allocation", "linear time", "copies",
+                 "copying", "vmap")),
+    ("🐛 fix", ("fix", "bug", "biased", "don't", "incorrect", "keep ")),
+    ("✨ feature", ("feat", "add", "support", "introduce", "implement")),
+    ("📝 docs", ("doc", "readme", "typo")),
+]
+OTHER = "🔧 other"
+
+
+def categorize(title):
+    t = title.lower()
+    prefix = re.match(r"(\w+)(\(.*?\))?:", t)
+    if prefix:
+        for label, keys in CATEGORIES:
+            if prefix.group(1).startswith(keys[0]):
+                return label
+    for label, keys in CATEGORIES:
+        if any(k in t for k in keys):
+            return label
+    return OTHER
+
+
+def focus(prs):
+    """'⚡ perf ×7 · 🐛 fix ×1', most frequent first."""
+    counts = {}
+    for p in prs:
+        c = categorize(p["title"])
+        counts[c] = counts.get(c, 0) + 1
+    order = [label for label, _ in CATEGORIES] + [OTHER]
+    ranked = sorted(counts, key=lambda c: (-counts[c], order.index(c)))
+    return " · ".join(f"{c} ×{counts[c]}" for c in ranked)
 
 
 def fetch_stars(full):
@@ -113,13 +142,17 @@ def build_contributions():
             }
         )
 
-    blocks = []
     ranked = sorted(
         repos, key=lambda r: (-sum(p["merged"] for p in repos[r]), r)
     )
+    rows = [
+        "| Project | ⭐ Stars | PRs | Focus |",
+        "|:--|--:|:--|:--|",
+    ]
+    details = []
     for full in ranked:
         prs = sorted(repos[full], key=lambda p: -p["number"])
-        name = full.split("/")[1]
+        owner, name = full.split("/")
         prs_url = f"https://github.com/{full}/pulls?q=" + urllib.parse.quote(
             f"is:pr author:{USER}"
         )
@@ -127,29 +160,34 @@ def build_contributions():
         n_open = len(prs) - n_merged
         counts = []
         if n_merged:
-            counts.append(f"{n_merged} merged")
+            counts.append(f"✅ {n_merged} merged")
         if n_open:
-            counts.append(f"{n_open} open")
-        status = " · ".join(counts)
-        color = "brightgreen" if n_merged else "blue"
-        logo = LOGO_OVERRIDES.get(name, DEFAULT_LOGO)
-        label = f"{name} (⭐ {format_stars(fetch_stars(full))})"
-        lines = [
-            f"[![{name}](https://img.shields.io/badge/"
-            f"{badge_label(label)}-{badge_label(status)}-{color}"
-            f"?style={BADGE_STYLE}&logo={logo}&logoColor=white)]"
-            f"({prs_url})"
-        ]
+            counts.append(f"🔄 {n_open} open")
+
+        avatar = (
+            f'<img src="https://github.com/{owner}.png?size=40" '
+            f'width="20" align="center">'
+        )
+        rows.append(
+            f"| {avatar} [**{name}**](https://github.com/{full}) "
+            f"| {format_stars(fetch_stars(full))} "
+            f"| [{' · '.join(counts)}]({prs_url}) "
+            f"| {focus(prs)} |"
+        )
+
         entries = []
         for p in prs:
             override = TITLE_OVERRIDES.get(f"{full}#{p['number']}")
             title = f"**{override}**" if override else p["title"]
-            entry = f"- [#{p['number']}]({p['url']}) — {title}"
-            if not p["merged"]:
-                entry += " _(under review)_"
-            entries.append(entry)
-        lines.append("\n".join(entries))
-        blocks.append("\n".join(lines))
+            icon = "✅" if p["merged"] else "🔄"
+            entries.append(f"- {icon} [#{p['number']}]({p['url']}) {title}")
+        details.append(
+            f"<details>\n<summary><b>{name}</b> — {len(prs)} PR{'s' if len(prs) > 1 else ''}</summary>"
+            f"\n\n" + "\n".join(entries) + "\n\n</details>"
+        )
+
+    legend = "<sub>✅ merged · 🔄 under review</sub>"
+    blocks = ["\n".join(rows), legend, "\n\n".join(details)]
     return "\n\n".join(blocks)
 
 
