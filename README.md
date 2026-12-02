@@ -21,9 +21,9 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 | Project | ⭐ Stars | PRs | Focus |
 |:--|--:|:--|:--|
 | <img src="https://github.com/pyro-ppl.png?size=40" width="20" align="center"> [**numpyro**](https://github.com/pyro-ppl/numpyro) | 2.8k | [✅ 10 merged](https://github.com/pyro-ppl/numpyro/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×9 · 🐛 fix ×1 |
-| <img src="https://github.com/lightgbm-org.png?size=40" width="20" align="center"> [**LightGBM**](https://github.com/lightgbm-org/LightGBM) | 19k | [✅ 1 merged · 🔄 3 open · 🤝 1 co-authored](https://github.com/lightgbm-org/LightGBM/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×2 · ✨ feature ×2 · 🐛 fix ×1 |
+| <img src="https://github.com/lightgbm-org.png?size=40" width="20" align="center"> [**LightGBM**](https://github.com/lightgbm-org/LightGBM) | 19k | [✅ 2 merged · 🔄 2 open · 🤝 1 co-authored](https://github.com/lightgbm-org/LightGBM/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×2 · ✨ feature ×2 · 🐛 fix ×1 |
 | <img src="https://github.com/TuringLang.png?size=40" width="20" align="center"> [**Turing.jl**](https://github.com/TuringLang/Turing.jl) | 2.3k | [🔄 3 open](https://github.com/TuringLang/Turing.jl/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×1 · 🐛 fix ×1 · 🔧 other ×1 |
-| <img src="https://github.com/manaflow-ai.png?size=40" width="20" align="center"> [**cmux**](https://github.com/manaflow-ai/cmux) | 29k | [🔄 1 open](https://github.com/manaflow-ai/cmux/pulls?q=is%3Apr%20author%3Akyo219) | 🐛 fix ×1 |
+| <img src="https://github.com/manaflow-ai.png?size=40" width="20" align="center"> [**cmux**](https://github.com/manaflow-ai/cmux) | 29.1k | [🔄 1 open](https://github.com/manaflow-ai/cmux/pulls?q=is%3Apr%20author%3Akyo219) | 🐛 fix ×1 |
 
 <sub>✅ merged · 🔄 under review · 🤝 co-authored</sub>
 
@@ -47,7 +47,7 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 <summary><b>LightGBM</b> — 5 PRs</summary>
 
 - 🔄 [#7555](https://github.com/lightgbm-org/LightGBM/pull/7555) [python-package] Encode categoricals as small integer codes <sub>🤝 co-authored with [@maxzw](https://github.com/maxzw)</sub>
-- 🔄 [#7483](https://github.com/lightgbm-org/LightGBM/pull/7483) [c++] avoid copying per-row contribution maps in sparse prediction output
+- ✅ [#7483](https://github.com/lightgbm-org/LightGBM/pull/7483) [c++] avoid copying per-row contribution maps in sparse prediction output
 - 🔄 [#7482](https://github.com/lightgbm-org/LightGBM/pull/7482) [python-package] keep float32 feature matrix when pandas categorical columns contain missing values
 - ✅ [#7247](https://github.com/lightgbm-org/LightGBM/pull/7247) **Added LightGBM-MoE to the official external repositories list**
 - 🔄 [#7246](https://github.com/lightgbm-org/LightGBM/pull/7246) **Added native `int8` input support for pre-discretized features**
