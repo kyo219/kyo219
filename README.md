@@ -46,7 +46,7 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 <details>
 <summary><b>LightGBM</b> — 5 PRs</summary>
 
-- 🔄 [#7555](https://github.com/lightgbm-org/LightGBM/pull/7555) [python-package] Encode categoricals as small integer codes <sub>🤝 co-authored with [@maxzw](https://github.com/maxzw)</sub>
+- ✅ [#7555](https://github.com/lightgbm-org/LightGBM/pull/7555) [python-package] Encode categoricals as small integer codes <sub>🤝 co-authored with [@maxzw](https://github.com/maxzw)</sub>
 - ✅ [#7483](https://github.com/lightgbm-org/LightGBM/pull/7483) [c++] avoid copying per-row contribution maps in sparse prediction output
 - 🔄 [#7482](https://github.com/lightgbm-org/LightGBM/pull/7482) [python-package] keep float32 feature matrix when pandas categorical columns contain missing values
 - ✅ [#7247](https://github.com/lightgbm-org/LightGBM/pull/7247) **Added LightGBM-MoE to the official external repositories list**
