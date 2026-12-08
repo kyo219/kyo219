@@ -21,7 +21,7 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 | Project | ⭐ Stars | PRs | Focus |
 |:--|--:|:--|:--|
 | <img src="https://github.com/pyro-ppl.png?size=40" width="20" align="center"> [**numpyro**](https://github.com/pyro-ppl/numpyro) | 2.8k | [✅ 10 merged](https://github.com/pyro-ppl/numpyro/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×9 · 🐛 fix ×1 |
-| <img src="https://github.com/lightgbm-org.png?size=40" width="20" align="center"> [**LightGBM**](https://github.com/lightgbm-org/LightGBM) | 19.1k | [✅ 2 merged · 🔄 2 open · 🤝 1 co-authored](https://github.com/lightgbm-org/LightGBM/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×2 · ✨ feature ×2 · 🐛 fix ×1 |
+| <img src="https://github.com/lightgbm-org.png?size=40" width="20" align="center"> [**LightGBM**](https://github.com/lightgbm-org/LightGBM) | 19.1k | [✅ 2 merged · 🔄 1 open · 🤝 1 co-authored](https://github.com/lightgbm-org/LightGBM/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×2 · ✨ feature ×2 |
 | <img src="https://github.com/TuringLang.png?size=40" width="20" align="center"> [**Turing.jl**](https://github.com/TuringLang/Turing.jl) | 2.3k | [🔄 3 open](https://github.com/TuringLang/Turing.jl/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×1 · 🐛 fix ×1 · 🔧 other ×1 |
 | <img src="https://github.com/manaflow-ai.png?size=40" width="20" align="center"> [**cmux**](https://github.com/manaflow-ai/cmux) | 29.1k | [🔄 1 open](https://github.com/manaflow-ai/cmux/pulls?q=is%3Apr%20author%3Akyo219) | 🐛 fix ×1 |
 
@@ -44,11 +44,10 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 </details>
 
 <details>
-<summary><b>LightGBM</b> — 5 PRs</summary>
+<summary><b>LightGBM</b> — 4 PRs</summary>
 
 - ✅ [#7555](https://github.com/lightgbm-org/LightGBM/pull/7555) [python-package] Encode categoricals as small integer codes <sub>🤝 co-authored with [@maxzw](https://github.com/maxzw)</sub>
 - ✅ [#7483](https://github.com/lightgbm-org/LightGBM/pull/7483) [c++] avoid copying per-row contribution maps in sparse prediction output
-- 🔄 [#7482](https://github.com/lightgbm-org/LightGBM/pull/7482) [python-package] keep float32 feature matrix when pandas categorical columns contain missing values
 - ✅ [#7247](https://github.com/lightgbm-org/LightGBM/pull/7247) **Added LightGBM-MoE to the official external repositories list**
 - 🔄 [#7246](https://github.com/lightgbm-org/LightGBM/pull/7246) **Added native `int8` input support for pre-discretized features**
 
@@ -59,7 +58,7 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 
 - 🔄 [#2908](https://github.com/TuringLang/Turing.jl/pull/2908) Store Gibbs component variable names as tuples
 - 🔄 [#2907](https://github.com/TuringLang/Turing.jl/pull/2907) Compare Gibbs block layouts in linear time
-- 🔄 [#2906](https://github.com/TuringLang/Turing.jl/pull/2906) Fix biased ESS posteriors: centre proposals on the joint prior mean
+- 🔄 [#2906](https://github.com/TuringLang/Turing.jl/pull/2906) Fix biased ESS posteriors: run ESS in whitened coordinates
 
 </details>
 
