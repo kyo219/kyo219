@@ -23,7 +23,7 @@ A regime-switching / Mixture-of-Experts extension of LightGBM.
 | <img src="https://github.com/pyro-ppl.png?size=40" width="20" align="center"> [**numpyro**](https://github.com/pyro-ppl/numpyro) | 2.8k | [✅ 10 merged](https://github.com/pyro-ppl/numpyro/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×9 · 🐛 fix ×1 |
 | <img src="https://github.com/lightgbm-org.png?size=40" width="20" align="center"> [**LightGBM**](https://github.com/lightgbm-org/LightGBM) | 19.1k | [✅ 2 merged · 🔄 1 open · 🤝 1 co-authored](https://github.com/lightgbm-org/LightGBM/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×2 · ✨ feature ×2 |
 | <img src="https://github.com/TuringLang.png?size=40" width="20" align="center"> [**Turing.jl**](https://github.com/TuringLang/Turing.jl) | 2.3k | [🔄 3 open](https://github.com/TuringLang/Turing.jl/pulls?q=is%3Apr%20author%3Akyo219) | ⚡ perf ×1 · 🐛 fix ×1 · 🔧 other ×1 |
-| <img src="https://github.com/manaflow-ai.png?size=40" width="20" align="center"> [**cmux**](https://github.com/manaflow-ai/cmux) | 29.1k | [🔄 1 open](https://github.com/manaflow-ai/cmux/pulls?q=is%3Apr%20author%3Akyo219) | 🐛 fix ×1 |
+| <img src="https://github.com/manaflow-ai.png?size=40" width="20" align="center"> [**cmux**](https://github.com/manaflow-ai/cmux) | 29.2k | [🔄 1 open](https://github.com/manaflow-ai/cmux/pulls?q=is%3Apr%20author%3Akyo219) | 🐛 fix ×1 |
 
 <sub>✅ merged · 🔄 under review · 🤝 co-authored</sub>
 
